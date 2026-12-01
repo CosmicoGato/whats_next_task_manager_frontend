@@ -23,7 +23,7 @@ export function AppLayout({ navigation }: { navigation: NavItem[] }) {
         <main className="h-screen overflow-hidden lg:grid lg:grid-cols-[auto_1fr]">
             {sidebarOpen && (
                 <div
-                    className="fixed inset-0 z-30 bg-black/50 lg:hidden"
+                    className="fixed inset-0 z-30 bg-plum-950/50 backdrop-blur-[2px] lg:hidden"
                     onClick={() => dispatch(setSidebarOpen(false))}
                     aria-hidden="true"
                 />
@@ -33,7 +33,7 @@ export function AppLayout({ navigation }: { navigation: NavItem[] }) {
 
             <div className="flex h-full min-h-0 min-w-0 flex-col">
                 <Header />
-                <section className="min-h-0 flex-1 overflow-y-auto bg-gray-50 p-4 sm:p-6 dark:bg-gray-950">
+                <section className="min-h-0 flex-1 overflow-y-auto bg-mist-50 px-4 py-6 sm:px-8 sm:py-10 dark:bg-mist-950">
                     <Outlet />
                 </section>
             </div>

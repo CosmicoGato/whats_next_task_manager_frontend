@@ -1,10 +1,11 @@
 import { useForm } from 'react-hook-form';
 import { useMutation } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { env } from '@/config/env';
-import { AppLogo, Button, PasswordFormField, TextFormField, useNotification } from '@/features/shared/shared';
+import { Button, PasswordFormField, TextFormField, useNotification } from '@/features/shared/shared';
 import { paths } from '@/router/paths';
+import { AuthHeading } from '../components/AuthHeading';
 import { useAuth } from '../hooks/useAuth';
+import { rules } from '../validations';
 import type { LoginForm } from '../../domain/types/types';
 
 export function Login() {
@@ -16,7 +17,7 @@ export function Login() {
         handleSubmit,
         setValue,
         formState: { errors },
-    } = useForm<LoginForm>({ defaultValues: { username: '', password: '' } });
+    } = useForm<LoginForm>({ defaultValues: { email: '', password: '' } });
 
     const { mutate, isPending } = useMutation({
         mutationFn: signIn,
@@ -27,46 +28,45 @@ export function Login() {
     });
 
     return (
-        <div className="grid min-h-screen place-items-center px-4 py-8 sm:px-6">
-            <div className="flex w-full flex-col sm:w-md">
-                <form className="form" onSubmit={handleSubmit((data) => mutate(data))} noValidate>
-                    <div className="mb-2 flex flex-col items-center gap-3">
-                        <AppLogo size="lg" />
-                        <h1 className="text-center text-2xl font-bold">Iniciar sesión</h1>
-                        <p className="text-sm text-gray-500 dark:text-gray-400">{env.appName}</p>
-                    </div>
+        <form className="form" onSubmit={handleSubmit((data) => mutate(data))} noValidate>
+            <AuthHeading title="Inicia sesión" description="Entra para ver los proyectos y tareas de tu equipo." />
 
-                    <TextFormField<LoginForm>
-                        name="username"
-                        label="Usuario"
-                        placeholder="Ingrese su usuario"
-                        autoComplete="username"
-                        register={register}
-                        validation={{ required: 'El usuario es requerido' }}
-                        errorMessage={errors.username?.message}
-                    />
+            <div className="flex flex-col gap-4">
+                <TextFormField<LoginForm>
+                    name="email"
+                    type="email"
+                    label="Correo electrónico"
+                    placeholder="nombre@empresa.com"
+                    autoComplete="email"
+                    register={register}
+                    validation={rules.email()}
+                    errorMessage={errors.email?.message}
+                />
 
-                    <PasswordFormField<LoginForm>
-                        name="password"
-                        label="Contraseña"
-                        placeholder="Contraseña"
-                        register={register}
-                        validation={{ required: 'La contraseña es requerida' }}
-                        errorMessage={errors.password?.message}
-                    />
-
-                    <Button type="submit" loading={isPending} fullWidth>
-                        {isPending ? 'Iniciando sesión…' : 'Iniciar sesión'}
-                    </Button>
-
-                    <p className="text-center text-sm text-gray-500 dark:text-gray-400">
-                        ¿No tienes cuenta?{' '}
-                        <Link to={paths.register} className="font-medium text-blue-600 hover:underline dark:text-blue-400">
-                            Regístrate
+                <PasswordFormField<LoginForm>
+                    name="password"
+                    label="Contraseña"
+                    register={register}
+                    validation={rules.currentPassword()}
+                    errorMessage={errors.password?.message}
+                    labelAction={
+                        <Link to={paths.forgotPassword} className="link text-xs">
+                            ¿Olvidaste tu contraseña?
                         </Link>
-                    </p>
-                </form>
+                    }
+                />
             </div>
-        </div>
+
+            <Button type="submit" loading={isPending} fullWidth>
+                {isPending ? 'Iniciando sesión…' : 'Iniciar sesión'}
+            </Button>
+
+            <p className="form_footer">
+                ¿Aún no tienes cuenta?{' '}
+                <Link to={paths.register} className="link">
+                    Crear cuenta
+                </Link>
+            </p>
+        </form>
     );
 }

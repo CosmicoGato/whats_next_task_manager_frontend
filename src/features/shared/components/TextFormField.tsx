@@ -21,9 +21,11 @@ export function TextFormField<T extends FieldValues>({
     type = 'text',
     autoComplete = 'off',
 }: Props<T>) {
+    const errorId = `${name}-error`;
+
     return (
-        <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300" htmlFor={name}>
+        <div className="flex flex-col gap-1.5">
+            <label className="field_label" htmlFor={name}>
                 {label}
             </label>
 
@@ -34,10 +36,15 @@ export function TextFormField<T extends FieldValues>({
                 placeholder={placeholder}
                 autoComplete={autoComplete}
                 aria-invalid={!!errorMessage}
+                aria-describedby={errorMessage ? errorId : undefined}
                 className={errorMessage ? 'text_form_field_error' : 'text_form_field'}
             />
 
-            {errorMessage && <p className="text-xs text-red-500 dark:text-red-400">{errorMessage}</p>}
+            {errorMessage && (
+                <p id={errorId} className="field_error">
+                    {errorMessage}
+                </p>
+            )}
         </div>
     );
 }

@@ -16,14 +16,14 @@ export function NavItemLink({ item, onNavigate }: Props) {
                 end={item.end}
                 onClick={onNavigate}
                 className={({ isActive }) =>
-                    `group flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ease-out ${
+                    `group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150 ${
                         isActive
-                            ? 'bg-blue-50 text-blue-700 shadow-sm dark:bg-blue-500/15 dark:text-blue-300'
-                            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100'
+                            ? 'bg-plum-50 text-plum-800 before:absolute before:inset-y-2 before:-left-3 before:w-[3px] before:rounded-r before:bg-now-500 dark:bg-plum-500/15 dark:text-plum-100'
+                            : 'text-mist-600 hover:bg-mist-100 hover:text-mist-900 dark:text-mist-400 dark:hover:bg-mist-800 dark:hover:text-mist-100'
                     }`
                 }
             >
-                <Icon size={20} className="transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+                <Icon size={18} aria-hidden="true" />
                 <span>{item.label}</span>
             </NavLink>
         </li>

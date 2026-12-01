@@ -22,6 +22,8 @@ function extractMessage(data: unknown): string | undefined {
     if (!data || typeof data !== 'object') return undefined;
     const body = data as { message?: unknown; error?: unknown };
     if (typeof body.message === 'string' && body.message) return body.message;
+    // class-validator responses send one message per invalid field
+    if (Array.isArray(body.message) && body.message.length) return body.message.join('. ');
     if (typeof body.error === 'string' && body.error) return body.error;
     return undefined;
 }

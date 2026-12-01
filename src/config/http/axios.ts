@@ -19,13 +19,11 @@ api.interceptors.request.use((config) => {
     return config;
 });
 
-const PUBLIC_ENDPOINTS: string[] = Object.values(authConfig.endpoints);
-
 api.interceptors.response.use(
     (response) => response,
     (error: AxiosError) => {
         const url = error.config?.url ?? '';
-        if (error.response?.status === 401 && !PUBLIC_ENDPOINTS.includes(url)) {
+        if (error.response?.status === 401 && !authConfig.publicEndpoints.includes(url)) {
             tokenStorage.clear();
             unauthorizedHandler?.();
         }

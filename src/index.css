@@ -1,6 +1,80 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * What's Next — design tokens
+ * plum  : brand / primary actions (aubergine ink)
+ * now   : the "today" marker — signal amber used for what comes next and keyboard focus
+ * mist  : violet-tinted neutrals for surfaces, lines and text
+ */
+@theme {
+    --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --color-plum-50: #f5f1fb;
+    --color-plum-100: #ebe3f7;
+    --color-plum-200: #d7c8ef;
+    --color-plum-300: #b9a0e0;
+    --color-plum-400: #9a78cf;
+    --color-plum-500: #7b55ba;
+    --color-plum-600: #63409f;
+    --color-plum-700: #4f3283;
+    --color-plum-800: #3d2766;
+    --color-plum-900: #2b1c4a;
+    --color-plum-950: #1d1233;
+
+    --color-now-200: #ffe3a8;
+    --color-now-300: #ffd27a;
+    --color-now-400: #f7b93a;
+    --color-now-500: #f2a516;
+    --color-now-600: #d18a06;
+
+    --color-mist-50: #f7f6fa;
+    --color-mist-100: #efedf4;
+    --color-mist-200: #e2deea;
+    --color-mist-300: #cbc5d7;
+    --color-mist-400: #a39cb3;
+    --color-mist-500: #7d7590;
+    --color-mist-600: #5f5872;
+    --color-mist-700: #464057;
+    --color-mist-800: #2c2639;
+    --color-mist-900: #1c1726;
+    --color-mist-950: #120e19;
+
+    --animate-bar-grow: bar-grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    --animate-now-drop: now-drop 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+    @keyframes bar-grow {
+        from {
+            transform: scaleX(0);
+            opacity: 0;
+        }
+        to {
+            transform: scaleX(1);
+            opacity: 1;
+        }
+    }
+
+    @keyframes now-drop {
+        from {
+            transform: scaleY(0);
+            opacity: 0;
+        }
+        to {
+            transform: scaleY(1);
+            opacity: 1;
+        }
+    }
+}
+
+/* Archivo's width axis: the expanded cut is the display voice of the product. */
+@utility font-wide {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    letter-spacing: -0.02em;
+}
+
 @layer base {
     :root {
         color-scheme: light;
@@ -11,26 +85,54 @@
     }
 
     body {
-        @apply bg-white text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100;
+        @apply bg-mist-50 font-sans text-mist-900 antialiased dark:bg-mist-950 dark:text-mist-100;
+    }
+
+    ::selection {
+        @apply bg-now-300 text-plum-950;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-now-500;
     }
 }
 
-.text_form_field {
-    @apply w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm outline-none transition-all duration-150 ease-in-out hover:border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-500 dark:hover:border-gray-600;
-}
-
-.text_form_field_error {
-    @apply w-full rounded-lg border border-red-300 bg-white px-3 py-2 text-gray-900 placeholder-red-300 shadow-sm outline-none transition-all duration-150 ease-in-out hover:border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 dark:border-red-500/50 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-red-400/60;
+.title {
+    @apply font-wide text-2xl leading-tight font-bold text-mist-900 sm:text-[1.75rem] dark:text-mist-50;
 }
 
 .form {
-    @apply flex flex-col justify-center space-y-6 rounded-xl bg-white p-6 shadow-xl sm:p-8 dark:bg-gray-900 dark:shadow-none dark:ring-1 dark:ring-white/10;
+    @apply flex w-full flex-col gap-7;
+}
+
+.form_footer {
+    @apply text-center text-sm text-mist-600 dark:text-mist-400;
 }
 
 .card {
-    @apply rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900 dark:shadow-none;
+    @apply rounded-xl border border-mist-200 bg-white p-5 dark:border-mist-800 dark:bg-mist-900;
 }
 
-.title {
-    @apply text-2xl font-semibold sm:text-3xl;
+.field_label {
+    @apply text-[0.8125rem] font-semibold text-mist-800 dark:text-mist-200;
+}
+
+.field_error {
+    @apply text-xs font-medium text-red-600 dark:text-red-400;
+}
+
+.text_form_field {
+    @apply w-full rounded-lg border border-mist-200 bg-white px-3.5 py-2.5 text-[0.9375rem] text-mist-900 placeholder-mist-400 outline-none transition-[border-color,box-shadow] duration-150 hover:border-mist-300 focus:border-plum-500 focus:ring-4 focus:ring-plum-500/12 dark:border-mist-800 dark:bg-mist-900 dark:text-mist-100 dark:placeholder-mist-600 dark:hover:border-mist-700 dark:focus:border-plum-400 dark:focus:ring-plum-400/15;
+}
+
+.text_form_field_error {
+    @apply w-full rounded-lg border border-red-400 bg-white px-3.5 py-2.5 text-[0.9375rem] text-mist-900 placeholder-mist-400 outline-none transition-[border-color,box-shadow] duration-150 focus:border-red-500 focus:ring-4 focus:ring-red-500/12 dark:border-red-500/60 dark:bg-mist-900 dark:text-mist-100 dark:placeholder-mist-600;
+}
+
+.link {
+    @apply font-semibold text-plum-700 underline decoration-plum-300 decoration-1 underline-offset-4 transition-colors hover:decoration-now-500 hover:decoration-2 dark:text-plum-300 dark:decoration-plum-600;
+}
+
+.link_muted {
+    @apply font-medium text-mist-600 underline-offset-4 hover:text-mist-900 hover:underline dark:text-mist-400 dark:hover:text-mist-100;
 }

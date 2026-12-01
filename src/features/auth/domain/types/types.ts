@@ -5,11 +5,34 @@ export type AuthUser = z.infer<typeof AuthUserSchema>;
 export type AuthSession = z.infer<typeof AuthSessionSchema>;
 
 export type LoginForm = {
-    username: string;
+    email: string;
     password: string;
 };
 
-export type RegisterForm = {
-    username: string;
+export type RegisterPayload = {
+    name: string;
+    email: string;
     password: string;
+};
+
+export type RegisterForm = RegisterPayload & {
+    passwordConfirmation: string;
+};
+
+export type ConfirmAccountForm = {
+    token: string;
+};
+
+export type ForgotPasswordForm = {
+    email: string;
+};
+
+export type ResetPasswordPayload = {
+    email: string;
+    token: string;
+    password: string;
+};
+
+export type ResetPasswordForm = ResetPasswordPayload & {
+    passwordConfirmation: string;
 };
