@@ -9,6 +9,7 @@ import type {
     TasksByStatus,
     ProjectTask,
     TaskStatus,
+    TaskComment,
     UpdateTaskPayload,
     UpdateProjectPayload,
 } from '../../domain/types/types';
@@ -58,5 +59,25 @@ export class ProjectRepositoryImpl implements ProjectRepository {
 
     changeTaskStatus(taskId: string, status: TaskStatus): Promise<string> {
         return this.datasource.changeTaskStatus(taskId, status);
+    }
+
+    getTaskComments(taskId: string): Promise<TaskComment[]> {
+        return this.datasource.getTaskComments(taskId);
+    }
+
+    getComment(commentId: string): Promise<TaskComment> {
+        return this.datasource.getComment(commentId);
+    }
+
+    createComment(taskId: string, comment: string): Promise<TaskComment> {
+        return this.datasource.createComment(taskId, comment);
+    }
+
+    updateComment(commentId: string, comment: string): Promise<string> {
+        return this.datasource.updateComment(commentId, comment);
+    }
+
+    deleteComment(commentId: string): Promise<string> {
+        return this.datasource.deleteComment(commentId);
     }
 }

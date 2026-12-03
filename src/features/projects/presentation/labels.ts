@@ -39,3 +39,13 @@ export const PRIORITY_OPTIONS = (Object.keys(PRIORITY_LABELS) as TaskPriority[])
 const dateFormatter = new Intl.DateTimeFormat('es', { day: '2-digit', month: 'short', year: 'numeric' });
 
 export const formatDate = (iso: string) => dateFormatter.format(new Date(iso));
+
+const dateTimeFormatter = new Intl.DateTimeFormat('es', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+});
+
+export const formatDateTime = (iso: string) => dateTimeFormatter.format(new Date(iso));

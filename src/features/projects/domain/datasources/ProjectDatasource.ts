@@ -7,6 +7,7 @@ import type {
     TasksByStatus,
     ProjectTask,
     TaskStatus,
+    TaskComment,
     UpdateTaskPayload,
     UpdateProjectPayload,
 } from '../types/types';
@@ -23,4 +24,9 @@ export abstract class ProjectDatasource {
     abstract updateTask(taskId: string, payload: UpdateTaskPayload): Promise<void>;
     abstract deleteTask(taskId: string): Promise<string>;
     abstract changeTaskStatus(taskId: string, status: TaskStatus): Promise<string>;
+    abstract getTaskComments(taskId: string): Promise<TaskComment[]>;
+    abstract getComment(commentId: string): Promise<TaskComment>;
+    abstract createComment(taskId: string, comment: string): Promise<TaskComment>;
+    abstract updateComment(commentId: string, comment: string): Promise<string>;
+    abstract deleteComment(commentId: string): Promise<string>;
 }

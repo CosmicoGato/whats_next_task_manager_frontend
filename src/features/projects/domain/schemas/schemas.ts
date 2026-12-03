@@ -55,3 +55,20 @@ export const ProjectMessageSchema = z.string();
 
 /** `DELETE /tasks/:id` and `POST /tasks/changeStatus/:id` answer with a plain text message. */
 export const TaskMessageSchema = z.string();
+
+/** CommentResponse: `GET /tasks/getTaskComments/:id` (array), `POST /comments`, `GET /comments/:id`. */
+export const TaskCommentSchema = z.object({
+    id: z.string(),
+    comment: z.string(),
+    /** Author's name. */
+    createdBy: z.string(),
+    /** Author's id (the API spells it `createrId`). */
+    createrId: z.string(),
+    createdAt: z.string(),
+    updatedAt: z.string(),
+});
+
+export const TaskCommentsSchema = z.array(TaskCommentSchema);
+
+/** `PATCH /comments/:id` and `DELETE /comments/:id` answer with a plain text message. */
+export const CommentMessageSchema = z.string();

@@ -4,6 +4,7 @@ import { projectRepositoryProvider } from '../providers/projectRepositoryProvide
 import type {
     ProjectForm,
     ProjectTaskForm,
+    TaskComment,
     TasksByStatus,
     TaskStatus,
     UpdateProjectPayload,
@@ -19,6 +20,8 @@ export const projectKeys = {
     /** A single task (`GET /tasks/:id`); keyed apart from its project's board. */
     taskDetails: () => [...projectKeys.all, 'task'] as const,
     task: (taskId: string) => [...projectKeys.taskDetails(), taskId] as const,
+    /** A task's comments; kept outside `taskDetails()` so board refreshes don't refetch them. */
+    comments: (taskId: string) => [...projectKeys.all, 'comments', taskId] as const,
 };
 
 export function useProjects() {
@@ -72,6 +75,7 @@ export function useProjects() {
     const deleteTask = async (projectId: string, taskId: string) => {
         const message = await projectRepositoryProvider.deleteTask(taskId);
         queryClient.removeQueries({ queryKey: projectKeys.task(taskId) });
+        queryClient.removeQueries({ queryKey: projectKeys.comments(taskId) });
         await queryClient.invalidateQueries({ queryKey: projectKeys.tasks(projectId) });
         return message;
     };
@@ -112,6 +116,32 @@ export function useProjects() {
             queryClient.invalidateQueries({ queryKey: projectKeys.taskDetails() }),
         ]);
 
+    const getTaskComments = (taskId: string) => projectRepositoryProvider.getTaskComments(taskId);
+
+    const getComment = (commentId: string) => projectRepositoryProvider.getComment(commentId);
+
+    const addComment = async (taskId: string, comment: string) => {
+        const created = await projectRepositoryProvider.createComment(taskId, comment);
+        queryClient.setQueryData<TaskComment[]>(projectKeys.comments(taskId), (previous) => previous && [...previous, created]);
+        await queryClient.invalidateQueries({ queryKey: projectKeys.comments(taskId) });
+        return created;
+    };
+
+    const updateComment = async (taskId: string, commentId: string, comment: string) => {
+        const message = await projectRepositoryProvider.updateComment(commentId, comment);
+        await queryClient.invalidateQueries({ queryKey: projectKeys.comments(taskId) });
+        return message;
+    };
+
+    const deleteComment = async (taskId: string, commentId: string) => {
+        const message = await projectRepositoryProvider.deleteComment(commentId);
+        queryClient.setQueryData<TaskComment[]>(projectKeys.comments(taskId), (previous) =>
+            previous?.filter((comment) => comment.id !== commentId),
+        );
+        await queryClient.invalidateQueries({ queryKey: projectKeys.comments(taskId) });
+        return message;
+    };
+
     return {
         getProjects,
         getProject,
@@ -127,5 +157,10 @@ export function useProjects() {
         moveTaskInCache,
         restoreTasks,
         refreshTasks,
+        getTaskComments,
+        getComment,
+        addComment,
+        updateComment,
+        deleteComment,
     };
 }

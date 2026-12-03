@@ -4,10 +4,13 @@ import { toDomainError } from '@/features/shared/infrastructure/utils/errors';
 import { parseResponse } from '@/features/shared/infrastructure/utils/parseResponse';
 import { ProjectDatasource } from '../../domain/datasources/ProjectDatasource';
 import {
+    CommentMessageSchema,
     PaginatedProjectsSchema,
     ProjectMessageSchema,
     ProjectSchema,
     ProjectTaskSchema,
+    TaskCommentSchema,
+    TaskCommentsSchema,
     TaskMessageSchema,
     TasksByStatusSchema,
     UpdateResultSchema,
@@ -21,6 +24,7 @@ import type {
     TasksByStatus,
     ProjectTask,
     TaskStatus,
+    TaskComment,
     UpdateTaskPayload,
     UpdateProjectPayload,
 } from '../../domain/types/types';
@@ -111,6 +115,41 @@ export class ProjectDatasourceImpl implements ProjectDatasource {
         return this.request(async () => {
             const { data } = await this.api.post(endpoints.changeTaskStatus(taskId), { status });
             return parseResponse(TaskMessageSchema, data);
+        });
+    }
+
+    getTaskComments(taskId: string): Promise<TaskComment[]> {
+        return this.request(async () => {
+            const { data } = await this.api.get(endpoints.taskComments(taskId));
+            return parseResponse(TaskCommentsSchema, data);
+        });
+    }
+
+    getComment(commentId: string): Promise<TaskComment> {
+        return this.request(async () => {
+            const { data } = await this.api.get(endpoints.comment(commentId));
+            return parseResponse(TaskCommentSchema, data);
+        });
+    }
+
+    createComment(taskId: string, comment: string): Promise<TaskComment> {
+        return this.request(async () => {
+            const { data } = await this.api.post(endpoints.comments, { taskId, comment });
+            return parseResponse(TaskCommentSchema, data);
+        });
+    }
+
+    updateComment(commentId: string, comment: string): Promise<string> {
+        return this.request(async () => {
+            const { data } = await this.api.patch(endpoints.comment(commentId), { comment });
+            return parseResponse(CommentMessageSchema, data);
+        });
+    }
+
+    deleteComment(commentId: string): Promise<string> {
+        return this.request(async () => {
+            const { data } = await this.api.delete(endpoints.comment(commentId));
+            return parseResponse(CommentMessageSchema, data);
         });
     }
 }

@@ -6,6 +6,7 @@ import { Button, Modal, useNotification } from '@/features/shared/shared';
 import { projectKeys, useProjects } from '../hooks/useProjects';
 import { PRIORITY_DOTS, PRIORITY_LABELS, STATUS_DOTS, STATUS_LABELS, TASK_STATUSES, formatDate } from '../labels';
 import { StateMessage } from './StateMessage';
+import { TaskComments } from './TaskComments';
 import { TaskFields } from './TaskFields';
 import type { ProjectTask, ProjectTaskForm, TaskStatus } from '../../domain/types/types';
 
@@ -21,7 +22,7 @@ type Props = {
     onClose: () => void;
 };
 
-/** Task detail (`GET /tasks/:id`) with edit (`PATCH`), delete (`DELETE`) and a status picker. */
+/** Task detail (`GET /tasks/:id`) with edit (`PATCH`), delete (`DELETE`), a status picker and comments. */
 export function TaskDialog({ projectId, taskId, boardTask, onChangeStatus, onClose }: Props) {
     const { getTask, updateTask, deleteTask } = useProjects();
     const notification = useNotification();
@@ -75,7 +76,7 @@ export function TaskDialog({ projectId, taskId, boardTask, onChangeStatus, onClo
         task && mode === 'delete' ? `Se eliminará «${task.title}» de forma permanente. Esta acción no se puede deshacer.` : undefined;
 
     return (
-        <Modal open={taskId !== null} title={title} description={description} locked={busy} className="max-w-lg" onClose={close}>
+        <Modal open={taskId !== null} title={title} description={description} locked={busy} focusFirstField={false} className="max-w-xl" onClose={close}>
             {!task ? (
                 taskQuery.isError ? (
                     <StateMessage
@@ -181,6 +182,8 @@ function TaskDetailView({ task, onChangeStatus, onEdit, onDelete }: DetailProps)
                     Editar
                 </Button>
             </div>
+
+            <TaskComments taskId={task.id} />
         </div>
     );
 }

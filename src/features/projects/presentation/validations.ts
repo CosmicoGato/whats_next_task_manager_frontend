@@ -2,7 +2,7 @@ import type { FieldValues, Path, RegisterOptions } from 'react-hook-form';
 
 type Rules<T extends FieldValues> = RegisterOptions<T, Path<T>>;
 
-/** Rules mirror the backend DTOs (CreateProjectDto, UpdateProjectDto, CreateTaskDto). */
+/** Rules mirror the backend DTOs (CreateProjectDto, UpdateProjectDto, CreateTaskDto, CreateCommentDto). */
 export const rules = {
     projectName: <T extends FieldValues>(): Rules<T> => ({
         required: 'Escribe el nombre del proyecto',
@@ -20,5 +20,9 @@ export const rules = {
 
     taskDescription: <T extends FieldValues>(): Rules<T> => ({
         validate: (value: string) => value.trim().length > 0 || 'Describe la tarea',
+    }),
+
+    comment: <T extends FieldValues>(): Rules<T> => ({
+        validate: (value: string) => value.trim().length > 0 || 'Escribe un comentario',
     }),
 };

@@ -10,6 +10,8 @@ type Props = {
     locked?: boolean;
     /** Hides the corner close button (the content brings its own way out). */
     hideCloseButton?: boolean;
+    /** Focus the first form field on open (default). Off when a field sits below the main content. */
+    focusFirstField?: boolean;
     className?: string;
     onClose: () => void;
     children: ReactNode;
@@ -18,7 +20,7 @@ type Props = {
 /**
  * Modal built on the native `<dialog>` (focus trap, Escape and backdrop come for free).
  * Content mounts only while open, so forms inside start fresh each time.
- * On open, focus goes to the first form field if there is one.
+ * On open, focus goes to the first form field if there is one (unless `focusFirstField` is off).
  */
 export function Modal({
     open,
@@ -26,6 +28,7 @@ export function Modal({
     description,
     locked = false,
     hideCloseButton = false,
+    focusFirstField = true,
     className = 'max-w-md',
     onClose,
     children,
@@ -39,10 +42,10 @@ export function Modal({
         if (!dialog) return;
         if (open && !dialog.open) {
             dialog.showModal();
-            dialog.querySelector<HTMLElement>('input, textarea, select')?.focus();
+            if (focusFirstField) dialog.querySelector<HTMLElement>('input, textarea, select')?.focus();
         }
         if (!open && dialog.open) dialog.close();
-    }, [open]);
+    }, [open, focusFirstField]);
 
     return (
         <dialog
