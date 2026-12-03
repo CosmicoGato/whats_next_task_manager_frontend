@@ -16,7 +16,7 @@ export function Avatar({ name, size = 'md' }: { name: string; size?: keyof typeo
     return (
         <span
             aria-hidden="true"
-            className={`inline-flex shrink-0 items-center justify-center rounded-full bg-plum-100 font-wide font-bold text-plum-800 dark:bg-plum-800 dark:text-plum-100 ${SIZES[size]}`}
+            className={`inline-flex shrink-0 items-center justify-center rounded-full bg-plum-100 font-display tracking-tight font-bold text-plum-800 dark:bg-plum-800 dark:text-plum-100 ${SIZES[size]}`}
         >
             {getInitials(name)}
         </span>

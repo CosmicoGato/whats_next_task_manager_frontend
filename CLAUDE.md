@@ -46,6 +46,6 @@ Add path to `router/paths.ts`, route inside the `ProtectedRoute`/`AppLayout` blo
 
 ### Styling
 
-Design tokens in `src/index.css` `@theme`: `plum-*` (brand/primary), `now-*` (amber "today" marker: next items, keyboard focus outline), `mist-*` (violet-tinted neutrals — use instead of `gray-*`). Fonts: Archivo expanded via `font-wide` (titles/display), Instrument Sans (body), JetBrains Mono (`font-mono`, codes/dates), loaded from Google Fonts in `index.html`. Shared classes: `.form`, `.form_footer`, `.card`, `.title`, `.field_label`, `.field_error`, `.text_form_field`, `.text_form_field_error`, `.link`, `.link_muted`. Always include `dark:` variants.
+Design tokens in `src/index.css` `@theme`: `plum-*` (brand/primary), `now-*` (amber "today" marker: next items, keyboard focus outline), `mist-*` (violet-tinted neutrals — use instead of `gray-*`). Fonts: Geist (`font-display tracking-tight` for titles, also body), Geist Mono (`font-mono`, codes/dates), loaded from Google Fonts in `index.html`. Shared classes: `.form`, `.form_footer`, `.card`, `.title`, `.field_label`, `.field_error`, `.text_form_field`, `.text_form_field_error`, `.link`, `.link_muted`. Always include `dark:` variants.
 
 Auth: `GuestRoute` (login/register/forgot/reset), `PendingConfirmationRoute` (`/confirm-account`, signed in but `isConfirmed=false`), `ProtectedRoute` (confirmed only; runs `GET /auth/check-status` once per load via `SESSION_QUERY_KEY` to renew the JWT).

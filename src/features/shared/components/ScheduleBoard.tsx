@@ -68,7 +68,7 @@ export function ScheduleBoard() {
                     <ul className="relative flex flex-col gap-3 py-4">
                         {LANES.map((lane, laneIndex) => (
                             <li key={lane.who} className="relative h-7">
-                                <span className="absolute top-1/2 -left-11 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-plum-800 font-wide text-[0.625rem] font-bold text-plum-100 ring-2 ring-plum-950">
+                                <span className="absolute top-1/2 -left-11 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-plum-800 font-display tracking-tight text-[0.625rem] font-bold text-plum-100 ring-2 ring-plum-950">
                                     {lane.who}
                                 </span>
                                 {lane.bars.map((bar, barIndex) => (

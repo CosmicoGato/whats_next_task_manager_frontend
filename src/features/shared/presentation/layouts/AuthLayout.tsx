@@ -1,50 +1,41 @@
 import { Outlet } from 'react-router-dom';
 import { env } from '@/config/env';
 import { AppLogo } from '../../components/AppLogo';
-import { ScheduleBoard } from '../../components/ScheduleBoard';
 import { ThemeToggle } from '../../components/ThemeToggle';
+import { AuthIllustration } from './AuthIllustration';
 
 export function AuthLayout() {
     return (
-        <main className="grid min-h-screen lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-            <aside className="relative hidden overflow-hidden bg-plum-950 px-12 py-10 text-white lg:flex lg:flex-col xl:px-16">
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-40 -right-40 h-[28rem] w-[28rem] rounded-full bg-plum-700/30 blur-3xl"
-                />
+        <main className="relative isolate flex min-h-screen flex-col overflow-hidden bg-mist-50 dark:bg-mist-950">
+            <AuthIllustration
+                variant="board"
+                className="pointer-events-none absolute bottom-0 left-0 -z-10 hidden w-[min(30vw,30rem)] xl:block"
+            />
+            <AuthIllustration
+                variant="steps"
+                className="pointer-events-none absolute right-0 bottom-0 -z-10 hidden w-[min(30vw,30rem)] xl:block"
+            />
 
-                <div className="relative flex items-center gap-3">
-                    <AppLogo />
-                    <span className="font-wide text-sm font-semibold">{env.appName}</span>
-                </div>
+            <div className="flex justify-end px-5 pt-5 sm:px-8">
+                <ThemeToggle />
+            </div>
 
-                <div className="relative my-auto flex max-w-xl flex-col gap-10 py-12">
-                    <div className="flex flex-col gap-5">
-                        <h2 className="font-wide text-5xl leading-[1.02] font-extrabold xl:text-6xl">
-                            ¿Qué sigue<span className="text-now-400">?</span>
-                        </h2>
-                        <p className="max-w-md text-base leading-relaxed text-plum-200/85">
-                            Proyectos, responsables y fechas de entrega de todo tu equipo en un mismo tablero.
-                        </p>
+            <div className="flex flex-1 items-start justify-center px-4 pt-2 pb-12 sm:items-center sm:pt-0">
+                <div className="w-full max-w-[28rem] rounded-xl bg-white px-6 pt-9 pb-6 shadow-[0_0_14px_rgba(29,18,51,0.09)] sm:px-10 dark:bg-mist-900 dark:shadow-none dark:ring-1 dark:ring-mist-800">
+                    <div className="mb-7 flex items-center justify-center gap-3">
+                        <AppLogo />
+                        <span className="font-display text-xl font-extrabold whitespace-nowrap tracking-tight text-plum-700 dark:text-plum-200">
+                            {env.appName}
+                        </span>
                     </div>
 
-                    <ScheduleBoard />
-                </div>
-            </aside>
-
-            <section className="flex min-h-screen flex-col bg-mist-50 px-5 py-6 sm:px-10 dark:bg-mist-950">
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3 lg:invisible">
-                        <AppLogo size="sm" />
-                        <span className="font-wide text-sm font-semibold">{env.appName}</span>
-                    </div>
-                    <ThemeToggle />
-                </div>
-
-                <div className="mx-auto flex w-full max-w-[26rem] flex-1 items-center py-10">
                     <Outlet />
+
+                    <footer className="mt-7 border-t border-mist-200 pt-5 text-center text-xs text-mist-500 dark:border-mist-800 dark:text-mist-400">
+                        Una cuenta para todos los proyectos de tu equipo.
+                    </footer>
                 </div>
-            </section>
+            </div>
         </main>
     );
 }

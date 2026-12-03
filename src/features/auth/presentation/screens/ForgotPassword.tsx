@@ -32,7 +32,7 @@ export function ForgotPassword() {
         <form className="form" onSubmit={handleSubmit(({ email }) => mutate(email))} noValidate>
             <AuthHeading
                 title="Recupera tu contraseña"
-                description="Te enviaremos un código de 6 dígitos para que crees una contraseña nueva."
+                description="Te enviaremos un código de 6 caracteres para que crees una contraseña nueva."
             />
 
             <TextFormField<ForgotPasswordForm>

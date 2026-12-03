@@ -8,9 +8,9 @@
  * mist  : violet-tinted neutrals for surfaces, lines and text
  */
 @theme {
-    --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
-    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 
     --color-plum-50: #f5f1fb;
     --color-plum-100: #ebe3f7;
@@ -68,13 +68,6 @@
     }
 }
 
-/* Archivo's width axis: the expanded cut is the display voice of the product. */
-@utility font-wide {
-    font-family: var(--font-display);
-    font-stretch: 125%;
-    letter-spacing: -0.02em;
-}
-
 @layer base {
     :root {
         color-scheme: light;
@@ -98,7 +91,7 @@
 }
 
 .title {
-    @apply font-wide text-2xl leading-tight font-bold text-mist-900 sm:text-[1.75rem] dark:text-mist-50;
+    @apply font-display tracking-tight text-2xl leading-tight font-bold text-mist-900 sm:text-[1.75rem] dark:text-mist-50;
 }
 
 .form {

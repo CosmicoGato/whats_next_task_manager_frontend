@@ -38,7 +38,7 @@ export function ConfirmAccount() {
                 title="Confirma tu correo"
                 description={
                     <>
-                        Escribe el código de 6 dígitos que enviamos a{' '}
+                        Escribe el código de 6 caracteres que enviamos a{' '}
                         <strong className="font-semibold text-mist-900 dark:text-mist-100">{user?.email}</strong>. Vence
                         en 1 hora.
                     </>

@@ -30,7 +30,7 @@ export const rules = {
     }),
 
     code: <T extends FieldValues>(): Rules<T> => ({
-        required: 'Escribe el código de 6 dígitos',
-        pattern: { value: /^\d{6}$/, message: 'El código tiene 6 dígitos' },
+        required: 'Escribe el código de 6 caracteres',
+        pattern: { value: /^[A-Z0-9]{6}$/, message: 'El código tiene 6 letras o números' },
     }),
 };

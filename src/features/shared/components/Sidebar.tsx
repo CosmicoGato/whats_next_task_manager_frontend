@@ -25,7 +25,7 @@ export function Sidebar({ items }: { items: NavItem[] }) {
             <div className="flex h-18 items-center justify-between gap-2 px-5">
                 <div className="flex min-w-0 items-center gap-3">
                     <AppLogo size="sm" />
-                    <span className="truncate font-wide text-sm font-semibold text-mist-900 dark:text-mist-50">
+                    <span className="truncate font-display tracking-tight text-sm font-semibold text-mist-900 dark:text-mist-50">
                         {env.appName}
                     </span>
                 </div>

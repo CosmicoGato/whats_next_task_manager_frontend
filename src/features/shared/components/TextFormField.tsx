@@ -3,6 +3,8 @@ import type { FieldValues, Path, RegisterOptions, UseFormRegister } from 'react-
 type Props<T extends FieldValues> = {
     label: string;
     name: Path<T>;
+    /** DOM id; defaults to `name`. Set it when two forms with the same field names share a page. */
+    id?: string;
     register: UseFormRegister<T>;
     validation?: RegisterOptions<T, Path<T>>;
     errorMessage?: string;
@@ -14,6 +16,7 @@ type Props<T extends FieldValues> = {
 export function TextFormField<T extends FieldValues>({
     label,
     name,
+    id = name,
     register,
     validation,
     errorMessage,
@@ -21,17 +24,17 @@ export function TextFormField<T extends FieldValues>({
     type = 'text',
     autoComplete = 'off',
 }: Props<T>) {
-    const errorId = `${name}-error`;
+    const errorId = `${id}-error`;
 
     return (
         <div className="flex flex-col gap-1.5">
-            <label className="field_label" htmlFor={name}>
+            <label className="field_label" htmlFor={id}>
                 {label}
             </label>
 
             <input
                 {...register(name, validation)}
-                id={name}
+                id={id}
                 type={type}
                 placeholder={placeholder}
                 autoComplete={autoComplete}

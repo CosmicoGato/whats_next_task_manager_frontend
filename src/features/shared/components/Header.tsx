@@ -21,7 +21,7 @@ export function Header() {
             </button>
 
             <AppLogo size="sm" />
-            <span className="truncate font-wide text-sm font-semibold text-mist-900 dark:text-mist-50">{env.appName}</span>
+            <span className="truncate font-display tracking-tight text-sm font-semibold text-mist-900 dark:text-mist-50">{env.appName}</span>
         </header>
     );
 }

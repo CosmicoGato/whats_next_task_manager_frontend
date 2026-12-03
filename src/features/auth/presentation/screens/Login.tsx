@@ -28,15 +28,15 @@ export function Login() {
     });
 
     return (
-        <form className="form" onSubmit={handleSubmit((data) => mutate(data))} noValidate>
-            <AuthHeading title="Inicia sesión" description="Entra para ver los proyectos y tareas de tu equipo." />
+        <form className="flex w-full flex-col gap-6" onSubmit={handleSubmit((data) => mutate(data))} noValidate>
+            <AuthHeading title="Inicia sesión para continuar" />
 
             <div className="flex flex-col gap-4">
                 <TextFormField<LoginForm>
                     name="email"
                     type="email"
                     label="Correo electrónico"
-                    placeholder="nombre@empresa.com"
+                    placeholder="Escribe tu correo"
                     autoComplete="email"
                     register={register}
                     validation={rules.email()}
@@ -46,25 +46,26 @@ export function Login() {
                 <PasswordFormField<LoginForm>
                     name="password"
                     label="Contraseña"
+                    placeholder="Escribe tu contraseña"
                     register={register}
                     validation={rules.currentPassword()}
                     errorMessage={errors.password?.message}
-                    labelAction={
-                        <Link to={paths.forgotPassword} className="link text-xs">
-                            ¿Olvidaste tu contraseña?
-                        </Link>
-                    }
                 />
             </div>
 
             <Button type="submit" loading={isPending} fullWidth>
-                {isPending ? 'Iniciando sesión…' : 'Iniciar sesión'}
+                {isPending ? 'Iniciando sesión…' : 'Continuar'}
             </Button>
 
-            <p className="form_footer">
-                ¿Aún no tienes cuenta?{' '}
-                <Link to={paths.register} className="link">
-                    Crear cuenta
+            <p className="flex flex-col items-center justify-center gap-1.5 text-sm sm:flex-row sm:gap-2.5">
+                <Link to={paths.forgotPassword} className="link font-medium">
+                    ¿No puedes iniciar sesión?
+                </Link>
+                <span aria-hidden="true" className="hidden text-mist-400 sm:inline dark:text-mist-600">
+                    •
+                </span>
+                <Link to={paths.register} className="link font-medium">
+                    Crear una cuenta
                 </Link>
             </p>
         </form>
